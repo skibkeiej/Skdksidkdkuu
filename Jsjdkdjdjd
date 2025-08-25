@@ -1,0 +1,47 @@
+import discord
+from discord.ext import commands
+import asyncio
+
+intents = discord.Intents.default()
+bot = commands.Bot(command_prefix="!", intents=intents)
+
+CANAL_ID = 1399064575923589262  # ID do canal que receberá os embeds
+
+@bot.event
+async def on_ready():
+    print(f"✅ Bot conectado como {bot.user}")
+    await enviar_embeds()
+
+async def enviar_embeds():
+    await bot.wait_until_ready()
+    channel = bot.get_channel(CANAL_ID)
+    if not channel:
+        print(f"❌ Não consegui encontrar o canal com ID {CANAL_ID}")
+        return
+
+    embeds = [
+        discord.Embed(
+            title="# ROBLOX MODIFICADOS CBL <:topcbl:1399072353614430241>",
+            description="Roblox modificados para nossos membros, feitos com a escolha de passos mais usados durante o competitivo.",
+            color=0x9B59B6
+        ),
+        discord.Embed(color=0x9B59B6).set_image(
+            url="https://cdn.discordapp.com/icons/1398708781990285474/ff8946481304546bf2f7f8f9fc23f03c.png?size=4096"
+        ),
+        discord.Embed(
+            title="Versão SC (Sem neblina e com skin)",
+            description="[Clique aqui para baixar](https://www.mediafire.com/file/qgyazpk26hh47ms/Roblox+Sem+neblina+com+skin.apk/file)",
+            color=0x9B59B6
+        ),
+        discord.Embed(
+            title="Versão SS (Sem neblina e sem skin)",
+            description="[Clique aqui para baixar](https://www.mediafire.com/file/aexn3s6fgtsy8d4/Roblox+Sem+Neblina+e+Sem+skin.apk/file)",
+            color=0x9B59B6
+        )
+    ]
+
+    for e in embeds:
+        await channel.send(embed=e)
+        await asyncio.sleep(1)  # pequeno delay entre embeds
+
+bot.run("MTQwODIyNDg0NTgyODk4MDg2OA.Gzxe_I.KQq3LSqObmISfVc_9vWIYkZadLBtcFYwauc-08")
